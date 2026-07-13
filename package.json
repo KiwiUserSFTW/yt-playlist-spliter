@@ -1,0 +1,23 @@
+{
+  "name": "yt-filter",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test --ui",
+    "chrome:automation": "open -na 'Google Chrome' --args --remote-debugging-port=9222 --user-data-dir=$HOME/chrome-automation-profile",
+    "codegen": "node scripts/codegen-existing-session.cjs",
+    "codegen:closed-profile": "playwright codegen --user-data-dir=$HOME/chrome-automation-profile https://music.youtube.com/playlist?list=LM",
+    "test:music": "playwright test tests/music-existing-session.spec.ts --project=chromium --workers=1",
+    "test:music:opt": "playwright test --config=playwright.opt.config.ts",
+    "test:music:opt:skip": "node scripts/run-music-test.cjs --opt",
+    "test:music:skip": "node scripts/run-music-test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^26.1.1"
+  }
+}
